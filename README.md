@@ -39,16 +39,14 @@ Why Render is the best fit here:
 1. Push this folder to a GitHub repository
 2. Sign in to Render
 3. Create a new `Blueprint` or `Web Service` from your GitHub repo
-4. If Render detects `render.yaml`, it can use:
-
-- build command: `javac -d out backend/src/*.java`
-- start command: `java -cp out SortingServer`
-
-5. Deploy and open the generated Render URL
+4. Use `Docker` as the Render runtime, or let Render read `render.yaml`
+5. Render will build using the included `Dockerfile`
+6. Deploy and open the generated Render URL
 
 ## Deployment files included
 
 - `render.yaml` for Render service setup
+- `Dockerfile` for Render Docker deployment
 - `.gitignore` so compiled output does not get committed
 
 ## Features

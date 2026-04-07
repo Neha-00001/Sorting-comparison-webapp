@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: sorting-comparison-webapp
+    runtime: java
+    rootDir: .
+    buildCommand: javac -d out backend/src/*.java
+    startCommand: java -cp out SortingServer
+    plan: free

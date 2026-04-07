@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Comparison Web App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero">
+            <p class="eyebrow">Full Stack Sorting Project</p>
+            <h1>Sorting Comparison Visualizer</h1>
+            <p class="subtitle">A browser frontend with a Java backend that computes sorting steps and sends them to the UI.</p>
+        </header>
+
+        <main class="layout">
+            <section class="panel controls">
+                <div class="field">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                        <option value="heap">Heap Sort</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="size">Array Size</label>
+                    <input id="size" type="range" min="10" max="150" value="40">
+                    <span id="sizeValue">40 bars</span>
+                </div>
+
+                <div class="field">
+                    <label for="speed">Playback Speed</label>
+                    <input id="speed" type="range" min="1" max="100" value="70">
+                    <span id="speedValue">70%</span>
+                </div>
+
+                <div class="field">
+                    <label for="customArray">Custom Array (comma separated)</label>
+                    <textarea id="customArray" rows="5" placeholder="Example: 45, 12, 90, 5, 33"></textarea>
+                    <span class="hint">Leave empty to use a random array.</span>
+                </div>
+
+                <div class="actions">
+                    <button id="runBtn">Run Sort</button>
+                    <button id="compareBtn" class="secondary">Compare All</button>
+                    <button id="shuffleBtn" class="secondary">Shuffle Preview</button>
+                    <button id="stopBtn" class="ghost" disabled>Stop</button>
+                </div>
+
+                <div class="status-box">
+                    <strong>Status</strong>
+                    <p id="status">Ready to visualize.</p>
+                </div>
+            </section>
+
+            <section class="panel visualization">
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Comparisons</span>
+                        <strong id="comparisons">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Swaps/Writes</span>
+                        <strong id="swaps">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Time</span>
+                        <strong id="timeComplexity">O(n^2)</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Space</span>
+                        <strong id="spaceComplexity">O(1)</strong>
+                    </div>
+                </div>
+
+                <div class="canvas-wrap">
+                    <canvas id="chart" width="900" height="420"></canvas>
+                </div>
+
+                <div class="comparison-panel">
+                    <div class="comparison-header">
+                        <h2>Algorithm Comparison</h2>
+                        <p>Runs the same input through all algorithms and compares work done.</p>
+                    </div>
+                    <div id="comparisonResults" class="comparison-results"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
